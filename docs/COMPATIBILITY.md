@@ -2,7 +2,7 @@
 
 ## Supported contract
 
-The `0.2.1` alpha adapter targets Omarchy's Quattro plugin contract:
+The `0.2.2` alpha adapter targets Omarchy's Quattro plugin contract:
 
 - plugin manifest schema version 1;
 - a third-party, non-reserved panel and bar-widget identifier;
@@ -21,14 +21,13 @@ Missing paste dependencies are reported locally and typing remains available.
 See [clipboard limits and regression checks](CLIPBOARD-INPUT.md).
 
 The contract is pinned in CI to Omarchy Quattro commit
-c352b62d67456f56ca898d0e23effc1b20c25ca6. The live shell at this
-revision passes a public manifest to third-party plugins without its private
-`__sourceDir` field. The panel resolves its own QML directory to find its
+a596c920856f2967d7b41daa30abcb70d8f12493. The panel does not depend
+on a private `__sourceDir` field in the manifest. The panel resolves its own QML directory to find its
 runtime, and the native validator has been rerun against this revision. Update
 the pin only after checking the manifest, lifecycle, and validator behavior.
 
 The reviewed runtime bundle ties the public Limitless Library core wheel to
-commit b9249e8de3e2cf558b70719dcd6e7a2ec44dd352 and an exact SHA-256 digest.
+commit 3c6c7d298720e0845af0ab3032c2813bebeddfd2 and an exact SHA-256 digest.
 Update it only after reproducible wheel builds and this adapter's full test,
 package, distribution, and bundle-verification checks pass.
 

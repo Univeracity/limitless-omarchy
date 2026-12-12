@@ -1,9 +1,8 @@
-# Objective search in the development branch
+# Objective search in 0.2.2
 
-The next coordinated release adds `limitless_check` alongside the existing
+Version 0.2.2 adds `limitless_check` alongside the existing
 structured and Omarchy customization tools. Installed older clients retain
-their original query surface. The released 0.2.1 bundle does not yet contain
-this development implementation.
+their original query surface. Version 0.2.1 keeps its separate local and public search actions.
 
 The model provides one concise objective. The public Library kernel searches
 existing native catalog projections and original generic captures, returns one

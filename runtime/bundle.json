@@ -9,10 +9,10 @@
       "name": "limitless-library",
       "version": "0.1.0a2",
       "path": "runtime/wheels/limitless_library-0.1.0a2-py3-none-any.whl",
-      "sha256": "954bf8587df95f51aaab654919f5e29d2a4d4c664b8c241701995d221b6430a2",
+      "sha256": "4c381fa88dbe4a367c6cd9e645fe2d748aa708f0aae8da3b5108c3fddb273790",
       "source": {
         "repository": "https://github.com/Univeracity/limitlesslibrary",
-        "commit": "83f04c858cc22228d6091c27bec88c1d0161a351"
+        "commit": "3c6c7d298720e0845af0ab3032c2813bebeddfd2"
       }
     },
     {

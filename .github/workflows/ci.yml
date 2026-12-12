@@ -122,7 +122,7 @@ jobs:
         run: |
           git init "$RUNNER_TEMP/omarchy-contract"
           git -C "$RUNNER_TEMP/omarchy-contract" remote add origin https://github.com/omacom/omarchy.git
-          git -C "$RUNNER_TEMP/omarchy-contract" fetch --depth=1 origin c352b62d67456f56ca898d0e23effc1b20c25ca6
+          git -C "$RUNNER_TEMP/omarchy-contract" fetch --depth=1 origin a596c920856f2967d7b41daa30abcb70d8f12493
           git -C "$RUNNER_TEMP/omarchy-contract" checkout --detach FETCH_HEAD
       - name: Validate the distributable plugin
         run: |
@@ -134,8 +134,8 @@ jobs:
       - name: Fetch the pinned marketplace baseline
         run: |
           git init "$RUNNER_TEMP/omarchy-marketplace"
-          git -C "$RUNNER_TEMP/omarchy-marketplace" remote add origin https://github.com/HANCORE-linux/omarchy-plugin-marketplace.git
-          git -C "$RUNNER_TEMP/omarchy-marketplace" fetch --depth=1 origin ef66cc1aa925bf17491ba485a95b96a52daacf83
+          git -C "$RUNNER_TEMP/omarchy-marketplace" remote add origin https://github.com/omacom/omarchy-plugin-marketplace.git
+          git -C "$RUNNER_TEMP/omarchy-marketplace" fetch --depth=1 origin 10b230a0ca54214e79ebe12b84a14814c51509dd
           git -C "$RUNNER_TEMP/omarchy-marketplace" checkout --detach FETCH_HEAD
       - name: Verify marketplace baseline disposition
         run: |
