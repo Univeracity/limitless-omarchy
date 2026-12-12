@@ -19,6 +19,7 @@ Item {
   property bool settingsLoaded: false
   property bool queryPolicyLoaded: false
   property string queryExecutionMode: "local"
+  property string queryMethodTarget: "unspecified"
   property string settingsDefaultDestination: "local"
   property string settingsContributionMode: "agent-mediated"
   property string settingsMaterialPolicy: "methods-only"
@@ -198,6 +199,13 @@ Item {
     runRuntime("query-policy-apply", [], JSON.stringify({
       schemaVersion: "limitless.omarchy-query-policy-input/1.0",
       executionMode: enabled ? "service" : "local"
+    }))
+  }
+
+  function setOmarchyTarget(enabled) {
+    runRuntime("query-policy-apply", [], JSON.stringify({
+      schemaVersion: "limitless.omarchy-query-policy-input/1.0",
+      methodTarget: enabled ? "omarchy" : "unspecified"
     }))
   }
 
@@ -551,6 +559,7 @@ Item {
     }
     if (value.schemaVersion === "limitless.omarchy-query-policy-result/1.0") {
       queryExecutionMode = String(value.executionMode || "local")
+      queryMethodTarget = String(value.methodTarget || "unspecified")
       queryPolicyLoaded = true
       if (value.saved === true) {
         headline = "Search preference saved"

@@ -250,7 +250,9 @@ case "$action" in
     ;;
   check)
     runtime_available || { status_json "setup-required" "local-runtime-not-installed"; exit 0; }
-    exec "$runtime_cli" check --catalog "$catalog_root" --settings-path "$settings_path" \
+    check_arguments=()
+    [[ -z $omarchy_release ]] || check_arguments+=(--omarchy-release "$omarchy_release")
+    exec "$runtime_cli" check "${check_arguments[@]}" --catalog "$catalog_root" --settings-path "$settings_path" \
       --drafts-path "$drafts_path" --query-state "$runtime_root/queries" --activity-path "$activity_path"
     ;;
   record-outcome)

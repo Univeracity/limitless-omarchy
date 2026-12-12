@@ -24,6 +24,8 @@ ShellRoot {
     property bool settingsLoaded: true
     property bool queryPolicyLoaded: true
     property string queryExecutionMode: "local"
+    property string queryMethodTarget: "unspecified"
+    function setOmarchyTarget(enabled) { queryMethodTarget = enabled ? "omarchy" : "unspecified" }
     property string queryReference: ""
     property string settingsDefaultDestination: "local"
     property string settingsContributionMode: "agent-mediated"

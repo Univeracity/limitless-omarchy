@@ -738,14 +738,28 @@ Item {
           onClicked: if (root.panel) root.panel.setPublicSearch(root.panel.queryExecutionMode !== "service")
         }
 
+        Button {
+          visible: root.panel && root.panel.runtimeReady && root.panel.queryPolicyLoaded
+            && !root.panel.settingsModalOpen && root.panel.queryExecutionMode === "service"
+            && root.panel.queryMethodTarget !== "custom"
+          width: parent.width
+          height: root.controlHeight
+          text: "Reuse methods for this Omarchy desktop"
+          selected: root.panel && root.panel.queryMethodTarget === "omarchy"
+          bordered: true
+          focusable: true
+          enabled: !root.commandRunning
+          onClicked: if (root.panel) root.panel.setOmarchyTarget(root.panel.queryMethodTarget !== "omarchy")
+        }
+
         Text {
           textFormat: Text.PlainText
           visible: root.panel && root.panel.runtimeReady && !root.panel.settingsModalOpen
           width: parent.width
           wrapMode: Text.Wrap
           text: root.panel && root.panel.queryExecutionMode === "service"
-            ? "Local first. You and connected agents may send concise objectives to the public Library if local work does not fit. Sharing has its own settings."
-            : "This device only. Public fallback sends concise objectives when local work does not fit. Applies to you and connected agents; sharing is separate."
+            ? "You and connected agents can send concise objectives and target details when local work does not fit. Sharing is separate."
+            : "Search stays on this device for you and connected agents. Sharing is separate."
           color: Color.popups.text
           opacity: 0.58
           font.family: Style.font.family

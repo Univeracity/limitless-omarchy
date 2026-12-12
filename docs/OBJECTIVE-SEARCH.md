@@ -24,6 +24,15 @@ work does not fit; the owner can turn this off even while the service is
 unavailable. Activation alone does not grant this consent. Method sharing still
 requires its separate destination and publication-policy authorization.
 
+With public search enabled, select **Reuse methods for this Omarchy desktop**
+when you want to apply existing guidance here. This declares Omarchy as
+the method target and requests general reuse. It applies to panel and agent
+queries. It makes no assumption about Arch, NixOS or the package manager.
+Check a method's prerequisites before applying it. Turn the option off to
+restore the unspecified runtime and request derivation. Custom targets and
+exact-component policies remain under owner control outside this switch.
+Local checks still use the native profile. No release is guessed.
+
 The query preference is a separate `query-policy.json` beside the existing
 settings. It is reloaded on each query, and checked again before an objective
 transfer. Old settings, installation keys, drafts, projections, and signed

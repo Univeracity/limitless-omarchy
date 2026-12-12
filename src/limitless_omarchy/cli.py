@@ -514,12 +514,26 @@ def main() -> None:
             value = _bounded_json_input("agent search policy")
             if (
                 not isinstance(value, dict)
-                or set(value) != {"schemaVersion", "executionMode"}
-                or value["schemaVersion"] != "limitless.omarchy-query-policy-input/1.0"
-                or value["executionMode"] not in {"local", "service"}
+                or value.get("schemaVersion") != "limitless.omarchy-query-policy-input/1.0"
+                or not (
+                    (
+                        set(value) == {"schemaVersion", "executionMode"}
+                        and value["executionMode"] in ("local", "service")
+                    )
+                    or (
+                        set(value) == {"schemaVersion", "methodTarget"}
+                        and value["methodTarget"] in ("omarchy", "unspecified")
+                    )
+                )
             ):
                 raise AdapterError("agent search policy has an unsupported shape")
-            _print(query_policy_result(args.settings_path, execution_mode=value["executionMode"]))
+            _print(
+                query_policy_result(
+                    args.settings_path,
+                    execution_mode=value.get("executionMode"),
+                    method_target=value.get("methodTarget"),
+                )
+            )
         elif args.command == "seal-capsule":
             _print(seal_local_capsule(args.draft, args.output, root=args.root))
         elif args.command == "validate-plugin":

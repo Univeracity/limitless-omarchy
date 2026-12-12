@@ -352,3 +352,33 @@ def test_panel_and_agent_share_continuations_when_config_and_data_roots_differ(t
     view = agent.check({"objective": "Stable Wi-Fi selection"})
     assert load_query_record(data / "queries", view["queryRef"])["localMatch"] is not None
     assert not (config / "queries").exists()
+
+
+def test_owner_can_target_native_methods_without_changing_consent_or_overriding_custom_facts(tmp_path):
+    from limitless_library.query_policy import QueryPolicyError
+
+    engine, catalog, settings, drafts = make_engine(tmp_path)
+    original = settings.read_bytes()
+    assert query_policy_result(settings)["methodTarget"] == "unspecified"
+    selected = run_cli(
+        ["query-policy-apply", "--settings-path", str(settings)],
+        {"schemaVersion": "limitless.omarchy-query-policy-input/1.0", "methodTarget": "omarchy"},
+    )
+    assert selected["executionMode"] == "local" and selected["methodTarget"] == "omarchy"
+    register_method(drafts, catalog, settings, method_input())
+    result = engine.check({"objective": "Stable Wi-Fi selection"})
+    assert result["origin"] == "local"
+    record = load_query_record(tmp_path / "queries", result["queryRef"])
+    assert "omarchy" in record["receiver"]["constraints"]
+    assert record["serviceReceiver"]["targets"][0]["runtime"] == "omarchy"
+    assert record["serviceReceiver"]["allowedUse"] == "general-reuse"
+    assert query_policy_result(settings, execution_mode="service")["methodTarget"] == "omarchy"
+    assert query_policy_result(settings, method_target="unspecified")["executionMode"] == "service"
+    path = owner_query_policy_path(settings)
+    assert load_query_policy(path)["serviceReceiver"] is None
+    custom = {**default_query_policy(), "localReceiver": {"constraints": ["linux"], "toolchain": {}}}
+    save_query_policy(path, custom)
+    assert query_policy_result(settings)["methodTarget"] == "custom"
+    with pytest.raises(QueryPolicyError):
+        query_policy_result(settings, method_target="omarchy")
+    assert load_query_policy(path) == custom and settings.read_bytes() == original

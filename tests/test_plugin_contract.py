@@ -559,6 +559,8 @@ printf 'omarchy-shell %s\\n' "$*" >> "$SMOKE_LOG"
         commands,
         "limitless-omarchy",
         """#!/bin/sh
+IFS= read -r query || exit 97
+case "$query" in *limitless.omarchy-local-query-input*) ;; *) exit 98 ;; esac
 printf 'limitless-omarchy %s\\n' "$*" >> "$SMOKE_LOG"
 printf '%s\\n' '{"mode":"local-only","disposition":"source-free-method"}'
 """,

@@ -209,6 +209,11 @@ def _instructions(settings_path: Path | None) -> str:
         )
     else:
         registration = " Register a concise method when it is likely to save meaningful future work."
+    if destination == "local" and mode != "manual":
+        registration += (
+            " After successful checks on an original local method, offer its owner one opportunity to review"
+            " the method in the Library panel. Do not change its destination or share private feedback."
+        )
     return INSTRUCTIONS + suffix + registration
 
 
