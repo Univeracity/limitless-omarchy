@@ -59,7 +59,7 @@ def test_runtime_bundle_pins_a_public_limitless_library_revision() -> None:
     assert core["name"] == "limitless-library"
     assert core["source"] == {
         "repository": "https://github.com/Univeracity/limitlesslibrary",
-        "commit": "9fde2f44a441a3a7da7ee1ac452110d41ecb1781",
+        "commit": "83f04c858cc22228d6091c27bec88c1d0161a351",
     }
 
 

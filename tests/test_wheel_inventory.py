@@ -16,7 +16,7 @@ INVENTORY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INVENTORY)
 WHEEL = ROOT / "runtime/wheels/limitless_omarchy-0.2.2-py3-none-any.whl"
 INFO = "limitless_omarchy-0.2.2.dist-info/"
-COMMIT = "171a01a1eeda01668d1ca4ccdd0bedf657026520"
+COMMIT = "fd38a45c5ad9d53b37f98ba1412adc3a92f27698"
 
 
 @pytest.fixture(scope="module")
