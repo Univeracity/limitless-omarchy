@@ -2,11 +2,11 @@
   "schemaVersion": "limitless.adapter-wheel-inventory-recipe/1",
   "source": {
     "repository": "https://github.com/Univeracity/limitless-omarchy",
-    "commit": "9de3d7e76c0d9d18eab7452906d8829c8e778991"
+    "commit": "a95c02f75de8bb05992d71ce115a3eb213c2f3e0"
   },
   "wheel": {
     "name": "limitless_omarchy-0.2.2-py3-none-any.whl",
-    "sha256": "666a2fa2ff96c09c13e0dfccc3c92071e296957496912354256d9d66ce57c31f",
+    "sha256": "4543c3fb0c87603f976d72d90fe626a5a6e6491248a71c8012a30736202edc4f",
     "bundledPath": "runtime/wheels/limitless_omarchy-0.2.2-py3-none-any.whl"
   },
   "metadataBackend": {
