@@ -25,6 +25,10 @@ ShellRoot {
     property bool queryPolicyLoaded: true
     property string queryExecutionMode: "local"
     property string queryMethodTarget: "unspecified"
+    property var methodSteps: []
+    property var methodChecks: []
+    property var methodConstraints: []
+    property var methodLimitations: []
     function setOmarchyTarget(enabled) { queryMethodTarget = enabled ? "omarchy" : "unspecified" }
     property string queryReference: ""
     property string settingsDefaultDestination: "local"

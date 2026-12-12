@@ -11,6 +11,6 @@
   },
   "metadataBackend": {
     "name": "setuptools.build_meta",
-    "version": "83.0.0"
+    "version": "84.1.0"
   }
 }

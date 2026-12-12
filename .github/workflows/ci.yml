@@ -32,7 +32,7 @@ jobs:
       - name: Install development tools and the pinned public core
         run: |
           python -m pip install --upgrade pip==26.2.1
-          python -m pip install --upgrade setuptools==83.0.0
+          python -m pip install --upgrade setuptools==84.1.0
           python scripts/verify-runtime-bundle.py --root .
           python -m pip install --only-binary=:all: --require-hashes --requirement runtime/requirements.lock
           python -m pip install --no-index --no-deps runtime/wheels/limitless_library-*.whl

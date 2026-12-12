@@ -13,7 +13,7 @@ The [inventory recipe](releases/0.2.2-wheel-inventory.json) and
 released wheel to that source tree:
 
 - Every package file and license must match its source bytes exactly.
-- The declared `setuptools.build_meta` backend at version `83.0.0` regenerates
+- The declared `setuptools.build_meta` backend at version `84.1.0` regenerates
   `METADATA`, `entry_points.txt`, and `top_level.txt` from a fresh source archive.
   Each complete file must match exactly, including all metadata headers,
   dependency declarations, the embedded README, and the console entry point.
@@ -56,7 +56,7 @@ A downloaded Sigstore bundle can also be verified with `--bundle`.
 
 ## Generate the mapping locally
 
-Use Python 3.11 or newer with `setuptools==83.0.0`, a checkout containing the
+Use Python 3.11 or newer with `setuptools==84.1.0`, a checkout containing the
 historical Git commit, and the original release wheel:
 
 ```sh

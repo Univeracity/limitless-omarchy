@@ -43,7 +43,7 @@ def changed_wheel(path: Path, *, changes: dict[str, bytes] | None = None, omit: 
 
 def verify(path: Path, baseline):
     source, metadata = baseline
-    return INVENTORY.verify_contents(path, source, metadata, backend_version="83.0.0")
+    return INVENTORY.verify_contents(path, source, metadata, backend_version="84.1.0")
 
 
 def test_existing_wheel_has_a_complete_source_and_generation_mapping(baseline) -> None:
