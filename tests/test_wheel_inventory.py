@@ -16,7 +16,7 @@ INVENTORY = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(INVENTORY)
 WHEEL = ROOT / "runtime/wheels/limitless_omarchy-0.2.2-py3-none-any.whl"
 INFO = "limitless_omarchy-0.2.2.dist-info/"
-COMMIT = "c2e303ba63024ee4e1c4cbc595488fa9dfef7170"
+COMMIT = "171a01a1eeda01668d1ca4ccdd0bedf657026520"
 
 
 @pytest.fixture(scope="module")
@@ -48,7 +48,7 @@ def verify(path: Path, baseline):
 
 def test_existing_wheel_has_a_complete_source_and_generation_mapping(baseline) -> None:
     files = verify(WHEEL, baseline)
-    assert len(files) == 19
+    assert len(files) == 20
     assert {file["sourceMapping"]["kind"] for file in files} == {
         "exact-source",
         "exact-regenerated-metadata",
