@@ -32,7 +32,7 @@ jobs:
       - name: Install development tools and the pinned public core
         run: |
           python -m pip install --upgrade pip==26.2.1
-          python -m pip install --upgrade setuptools==83.0.0
+          python -m pip install --upgrade setuptools==84.1.0
           python scripts/verify-runtime-bundle.py --root .
           python -m pip install --only-binary=:all: --require-hashes --requirement runtime/requirements.lock
           python -m pip install --no-index --no-deps runtime/wheels/limitless_library-*.whl
@@ -69,7 +69,7 @@ jobs:
         run: |
           runtime_data="$(mktemp -d)"
           XDG_DATA_HOME="$runtime_data" scripts/limitless-omarchy-runtime setup --plugin-root . > /tmp/limitless-omarchy-runtime-setup.json
-          "$runtime_data/limitless-omarchy/runtime/bin/python" -c "import limitless_library, limitless_omarchy; assert limitless_omarchy.__version__ == '0.2.1'"
+          "$runtime_data/limitless-omarchy/runtime/bin/python" -c "import limitless_library, limitless_omarchy; assert limitless_omarchy.__version__ == '0.2.2'"
       - name: Build source distribution
         if: matrix.python-version == '3.11'
         run: python -m build --sdist --outdir dist
@@ -106,11 +106,11 @@ jobs:
           sudo apt-get install --no-install-recommends -y libegl1 libopengl0 libxkbcommon0
       - name: Install test-only Qt runtime
         run: python -m pip install PySide6-Essentials==${{ matrix.qt-version }} pytest==9.1.1
-      - name: Verify lazy clipboard payload, input methods, paste gestures and bounds
+      - name: Verify clipboard input and deferred panel lifecycle
         env:
           QT_QPA_PLATFORM: offscreen
           QSG_RHI_BACKEND: software
-        run: python -m pytest -q tests/test_clipboard.py tests/test_objective_input_qt.py
+        run: python -m pytest -q tests/test_clipboard.py tests/test_objective_input_qt.py tests/test_panel_lifecycle_qt.py
 
   omarchy-contract:
     name: Omarchy plugin contract
@@ -122,7 +122,7 @@ jobs:
         run: |
           git init "$RUNNER_TEMP/omarchy-contract"
           git -C "$RUNNER_TEMP/omarchy-contract" remote add origin https://github.com/omacom/omarchy.git
-          git -C "$RUNNER_TEMP/omarchy-contract" fetch --depth=1 origin c352b62d67456f56ca898d0e23effc1b20c25ca6
+          git -C "$RUNNER_TEMP/omarchy-contract" fetch --depth=1 origin a596c920856f2967d7b41daa30abcb70d8f12493
           git -C "$RUNNER_TEMP/omarchy-contract" checkout --detach FETCH_HEAD
       - name: Validate the distributable plugin
         run: |
@@ -134,8 +134,8 @@ jobs:
       - name: Fetch the pinned marketplace baseline
         run: |
           git init "$RUNNER_TEMP/omarchy-marketplace"
-          git -C "$RUNNER_TEMP/omarchy-marketplace" remote add origin https://github.com/HANCORE-linux/omarchy-plugin-marketplace.git
-          git -C "$RUNNER_TEMP/omarchy-marketplace" fetch --depth=1 origin ef66cc1aa925bf17491ba485a95b96a52daacf83
+          git -C "$RUNNER_TEMP/omarchy-marketplace" remote add origin https://github.com/omacom/omarchy-plugin-marketplace.git
+          git -C "$RUNNER_TEMP/omarchy-marketplace" fetch --depth=1 origin 10b230a0ca54214e79ebe12b84a14814c51509dd
           git -C "$RUNNER_TEMP/omarchy-marketplace" checkout --detach FETCH_HEAD
       - name: Verify marketplace baseline disposition
         run: |

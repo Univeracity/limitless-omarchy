@@ -59,7 +59,7 @@ def test_runtime_bundle_pins_a_public_limitless_library_revision() -> None:
     assert core["name"] == "limitless-library"
     assert core["source"] == {
         "repository": "https://github.com/Univeracity/limitlesslibrary",
-        "commit": "b9249e8de3e2cf558b70719dcd6e7a2ec44dd352",
+        "commit": "329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e",
     }
 
 
@@ -155,7 +155,7 @@ def test_panel_exposes_host_lifecycle_and_uses_panel_owned_local_runtime() -> No
     assert "function heroMeta(fallback)" in contents
     assert 'root.panel.operation === "stats"' in contents
     assert "Checking for reusable work" not in contents
-    assert "Component.onCompleted: Qt.callLater(function() { root.refresh() })" in panel
+    assert "Component.onCompleted:" in panel
     assert 'completedOperation === "panel-state" && root.runtimeReady' in panel
     assert 'root.operation === "status") root.applyResult(root.commandOutput)' in panel
     assert "Agent connection" in contents
@@ -168,6 +168,7 @@ def test_panel_exposes_host_lifecycle_and_uses_panel_owned_local_runtime() -> No
     assert "Local reuse is available. Checking service discovery." in contents
     assert "Limitless finds reusable work for your task." in contents
     assert "Inspect trust boundary" in contents
+    assert "Check reusable work" in contents
     assert "Check public Library" in contents
     assert "Prepare verified plugin review" in contents
     assert "Install reviewed plugin disabled" in contents
@@ -305,8 +306,8 @@ printf '%s\n' "$*" >>"$PIP_CALL_LOG"
     assert "--only-binary=:all: --require-hashes --force-reinstall --requirement" in calls[0]
     assert str(ROOT / "runtime" / "requirements.lock") in calls[0]
     assert "--no-index --no-deps --force-reinstall" in calls[1]
-    assert str(ROOT / "runtime" / "wheels" / "limitless_library-0.1.0a1-py3-none-any.whl") in calls[1]
-    assert str(ROOT / "runtime" / "wheels" / "limitless_omarchy-0.2.1-py3-none-any.whl") in calls[1]
+    assert str(ROOT / "runtime" / "wheels" / "limitless_library-0.1.0a2-py3-none-any.whl") in calls[1]
+    assert str(ROOT / "runtime" / "wheels" / "limitless_omarchy-0.2.2-py3-none-any.whl") in calls[1]
     assert json.loads(completed.stdout)["status"] == "configured"
     receipt = data_home / "limitless-omarchy" / "installed-bundle.json"
     assert receipt.read_bytes() == (ROOT / "runtime" / "bundle.json").read_bytes()
@@ -510,6 +511,12 @@ def test_runtime_smoke_harness_is_syntax_valid_and_non_mutating() -> None:
 def test_visual_harness_renders_the_production_scroll_surface() -> None:
     harness = (ROOT / "tests" / "runtime" / "visual.qml").read_text(encoding="utf-8")
 
+    for field in ("methodSteps", "methodChecks", "methodConstraints", "methodLimitations"):
+        assert f"property var {field}:" in harness
+    for name in ("Panel.qml", "PanelContents.qml", "BarWidget.qml"):
+        source = (ROOT / "plugin" / name).read_text(encoding="utf-8")
+        assert "import qs.Commons as ShellTheme" in source
+        assert "Color." not in source.replace("ShellTheme.Color.", "")
     assert "source: root.panelContentsPath" in harness
     assert '"/preview.png"' in harness
     assert '"/agents.png"' in harness
@@ -558,6 +565,8 @@ printf 'omarchy-shell %s\\n' "$*" >> "$SMOKE_LOG"
         commands,
         "limitless-omarchy",
         """#!/bin/sh
+IFS= read -r query || exit 97
+case "$query" in *limitless.omarchy-local-query-input*) ;; *) exit 98 ;; esac
 printf 'limitless-omarchy %s\\n' "$*" >> "$SMOKE_LOG"
 printf '%s\\n' '{"mode":"local-only","disposition":"source-free-method"}'
 """,

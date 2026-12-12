@@ -5,7 +5,7 @@
 <h1 align="center">Limitless Library for Omarchy</h1>
 
 <p align="center">
-  <a href="https://github.com/Univeracity/limitless-omarchy/releases/tag/v0.2.1"><img alt="Alpha" src="https://img.shields.io/badge/status-alpha-6b7280"></a>
+  <a href="https://github.com/Univeracity/limitless-omarchy/releases/tag/v0.2.2"><img alt="Alpha" src="https://img.shields.io/badge/status-alpha-6b7280"></a>
 </p>
 
 <p align="center">
@@ -56,8 +56,8 @@ control, but ordinary use stays in the UI.
 
 ## Start in Omarchy
 
-The current published release is [0.2.1 alpha](https://github.com/Univeracity/limitless-omarchy/releases/tag/v0.2.1),
-bundling the Limitless Library `0.1.0a1` alpha core. Interfaces and behavior may
+This version is [0.2.2 alpha](https://github.com/Univeracity/limitless-omarchy/releases/tag/v0.2.2),
+bundling the Limitless Library `0.1.0a2` alpha core. Interfaces and behavior may
 change before a stable release; review the [compatibility guide](docs/COMPATIBILITY.md).
 
 Direct installation steps:
@@ -69,8 +69,15 @@ Direct installation steps:
 4. Select the Limitless `<` button on the right side of the bar.
 5. Select **Install local runtime**.
 6. Describe what you are about to make or change, then select
-   **Check this device**. If you connect the service, **Check public Library**
-   looks for more work with the same objective.
+   **Check reusable work**. It searches this device first. After connecting the
+   service, **Include public Library when needed** explicitly permits fallback
+   searches for both the panel and connected agents. Sharing stays separate.
+
+For direct reuse here, select **Reuse methods for this Omarchy desktop**.
+Leave it off for an unspecified target and method derivation.
+See [Objective search](docs/OBJECTIVE-SEARCH.md) for the information sent.
+Upgrading from 0.2.1 requires **Install local runtime** again. Your settings
+and saved work remain in place.
 
 Typing and input-method editing stay native. Paste uses **Paste**, Ctrl+V,
 Shift+Insert, or middle-click for the primary selection. An isolated reader
@@ -235,7 +242,7 @@ For offline development against a local Limitless Library checkout:
 
 ```bash
 python3 -m pip install --no-index --no-deps \
-  runtime/wheels/limitless_library-0.1.0a1-py3-none-any.whl
+  runtime/wheels/limitless_library-0.1.0a2-py3-none-any.whl
 python3 -m pip install --no-deps -e .
 ```
 
@@ -277,10 +284,11 @@ issue.
 
 ## Marketplace verification
 
-The `0.2.1` alpha is published on GitHub and its
-[marketplace update review](https://github.com/omacom/omarchy-plugin-marketplace/issues/10975)
-is pending. The marketplace's verified `0.1.1` snapshot remains the listed
-version until that update is approved.
+The [previous verification](https://github.com/omacom/omarchy-plugin-marketplace/issues/10975)
+covers version 0.2.1 only. Consult the [marketplace listing](https://omarchyplugins.com/plugin.html?id=univeracity.limitless-library)
+for its current commit. The 0.2.2 alpha requires a separate review.
+**Manual setup is required** after adding and enabling the plugin. Select
+**Install local runtime** before searching or connecting an agent.
 
 The repository includes the root manifest, README, Apache-2.0 license, owned
 preview, safe removal instructions, native Omarchy validation, and current
@@ -304,9 +312,12 @@ checked generation, with public workflow authentication.
 
 ## Develop and verify
 
+[Objective search](docs/OBJECTIVE-SEARCH.md) describes the shared Library
+search path, separate public-search consent and compatibility with earlier clients.
+
 ```bash
 python3 -m pip install --no-index --no-deps \
-  runtime/wheels/limitless_library-0.1.0a1-py3-none-any.whl
+  runtime/wheels/limitless_library-0.1.0a2-py3-none-any.whl
 python3 -m pip install -e '.[dev]'
 python3 scripts/verify-runtime-bundle.py --root .
 pytest

@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as ShellTheme
 import qs.Ui
 import "." as Local
 
@@ -17,6 +18,9 @@ Item {
   property string activeSection: "library"
   property bool settingsModalOpen: false
   property bool settingsLoaded: false
+  property bool queryPolicyLoaded: false
+  property string queryExecutionMode: "local"
+  property string queryMethodTarget: "unspecified"
   property string settingsDefaultDestination: "local"
   property string settingsContributionMode: "agent-mediated"
   property string settingsMaterialPolicy: "methods-only"
@@ -92,6 +96,7 @@ Item {
   property string detail: "Check for reusable work before you build. Keep useful methods for the next person."
   property string disposition: "status"
   property string selectionReference: ""
+  property string queryReference: ""
   property var methodSteps: []
   property var methodChecks: []
   property var methodConstraints: []
@@ -114,6 +119,7 @@ Item {
 
   function open(payloadJson) {
     showMethod(null)
+    queryReference = ""
     var payload = {}
     try { payload = JSON.parse(payloadJson || "{}") || {} } catch (e) {}
     if (payload.omarchyRelease !== undefined) omarchyRelease = String(payload.omarchyRelease)
@@ -149,11 +155,12 @@ Item {
     agentReportNeeded = false
     opened = true
     refresh()
-    Qt.callLater(function() { if (opened) keyCatcher.forceActiveFocus() })
+    Qt.callLater(function() { if (root && root.opened && keyCatcher) keyCatcher.forceActiveFocus() })
   }
 
   function close() {
     opened = false
+    queryReference = ""
     serviceObjective = ""
     pendingInput = ""
     showMethod(null)
@@ -186,7 +193,44 @@ Item {
   }
 
   function refresh() {
-    runRuntime("panel-state", [])
+    runRuntime("panel-overview", [])
+  }
+
+  function setPublicSearch(enabled) {
+    runRuntime("query-policy-apply", [], JSON.stringify({
+      schemaVersion: "limitless.omarchy-query-policy-input/1.0",
+      executionMode: enabled ? "service" : "local"
+    }))
+  }
+
+  function setOmarchyTarget(enabled) {
+    runRuntime("query-policy-apply", [], JSON.stringify({
+      schemaVersion: "limitless.omarchy-query-policy-input/1.0",
+      methodTarget: enabled ? "omarchy" : "unspecified"
+    }))
+  }
+
+  function checkLibrary() {
+    if (serviceObjective.trim() === "") {
+      errorText = "Describe the work you want a better starting point for."
+      return
+    }
+    var arguments = []
+    if (omarchyRelease.trim() !== "") arguments = ["--omarchy-release", omarchyRelease.trim()]
+    runRuntime("check", arguments, JSON.stringify({objective: serviceObjective.trim()}))
+  }
+
+  function recordOutcome(succeeded) {
+    if (!/^query:[0-9a-f]{32}$/.test(queryReference)) {
+      errorText = "Check reusable work before recording its outcome."
+      return
+    }
+    runRuntime("record-outcome", [], JSON.stringify({
+      queryRef: queryReference,
+      status: succeeded ? "succeeded" : "failed",
+      reasonCode: succeeded ? "checks-passed" : "adaptation-needed",
+      note: ""
+    }))
   }
 
   function showMethod(method) {
@@ -440,7 +484,18 @@ Item {
 
   function runRuntime(nextOperation, arguments, stdinPayload) {
     if (command.running) return
-    if (nextOperation === "query" || nextOperation === "service-query") showMethod(null)
+    if (nextOperation === "query" || nextOperation === "service-query" || nextOperation === "check") {
+      showMethod(null)
+      queryReference = ""
+    }
+    if (nextOperation === "check") {
+      serviceArtifactStageAvailable = false
+      serviceArtifactReviewAvailable = false
+      serviceArtifactInstallAvailable = false
+      serviceArtifactEnableAvailable = false
+      serviceArtifactHandoffStatePath = ""
+      serviceArtifactInstallationStatePath = ""
+    }
     errorText = ""
     commandOutput = ""
     commandError = ""
@@ -503,6 +558,18 @@ Item {
       }
       return
     }
+    if (value.schemaVersion === "limitless.omarchy-query-policy-result/1.0") {
+      queryExecutionMode = String(value.executionMode || "local")
+      queryMethodTarget = String(value.methodTarget || "unspecified")
+      queryPolicyLoaded = true
+      if (value.saved === true) {
+        headline = "Search preference saved"
+        detail = queryExecutionMode === "service"
+          ? "You and connected agents check this device first. Concise objectives may go to the public Library when local work does not fit. Sharing remains separately controlled."
+          : "You and connected agents search this device only. Sharing preferences are unchanged."
+      }
+      return
+    }
     if (value.schemaVersion === "limitless.omarchy-draft-list/0.1") {
       draftItems = Array.isArray(value.items) ? value.items : []
       draftTotal = Number(value.total || 0)
@@ -515,12 +582,42 @@ Item {
         + ". Transfer and withdrawal work continues safely in the background."
       return
     }
-    if (value.schemaVersion === "limitless.omarchy-panel-state/0.1") {
+    if (value.schemaVersion === "limitless.omarchy-panel-state/0.1" || value.schemaVersion === "limitless.omarchy-panel-state/0.2") {
       if (value.status) applyResult(JSON.stringify(value.status))
       if (value.settings) applyResult(JSON.stringify(value.settings))
       if (value.drafts) applyResult(JSON.stringify(value.drafts))
       if (value.agents) applyResult(JSON.stringify(value.agents))
       if (value.stats) applyResult(JSON.stringify(value.stats))
+      if (value.queryPolicy) applyResult(JSON.stringify(value.queryPolicy))
+      return
+    }
+    if (value.schemaVersion === "limitless.objective-result/1.0") {
+      runtimeReady = true
+      disposition = String(value.treatment || "abstain")
+      var selection = value.selection || null
+      queryReference = selection ? String(value.queryRef || "") : ""
+      var coverage = value.coverage || {}
+      selectionReference = selection ? String(selection.title || selection.reference || "") : ""
+      if (disposition === "source-free-method") {
+        showMethod(selection ? selection.method : null)
+        headline = coverage.local === "partial" ? "A starting point · search incomplete" : "A reusable starting point"
+        detail = "Apply this " + (value.origin === "service" ? "shared" : "local")
+          + " method and check the result in your environment. Delivery does not establish successful use."
+      } else if (disposition === "exact-component") {
+        headline = "Component selected for review"
+        detail = "Receiver verification is required before adoption. This check has not fetched, installed, or executed anything."
+      } else {
+        var incomplete = coverage.local === "partial" || ["unavailable", "verification-failed", "policy-attention"].indexOf(String(coverage.service || "")) >= 0
+        headline = incomplete ? "Search incomplete" : "Start fresh"
+        detail = incomplete
+          ? "Some reusable work could not be checked safely. No match was fabricated; you can still work locally."
+          : "No suitable work was selected. Start fresh, then keep a useful method for the next person."
+      }
+      return
+    }
+    if (value.schemaVersion === "limitless.method-feedback-result/1.0") {
+      headline = "Outcome kept privately"
+      detail = "This is your report of use, not an independent verification or a publication. Failure notes help the next revision."
       return
     }
     if (value.schemaVersion === "limitless.omarchy-status/0.1") {
@@ -847,18 +944,21 @@ Item {
       else root.errorText = root.commandError !== "" ? root.commandError : "The local runtime is unavailable."
       root.pendingInput = ""
       root.operation = ""
+      // A handler's delayed closure can outlive its panel during reload.
       if (completedOperation === "setup")
-        Qt.callLater(function() { if (root.opened) root.refresh() })
+        Qt.callLater(function() { if (root && root.opened) root.refresh() })
       else if (completedOperation === "panel-state" && root.runtimeReady)
-        Qt.callLater(function() { if (root.opened) root.inspectService() })
+        Qt.callLater(function() { if (root && root.opened) root.inspectService() })
+      else if (completedOperation === "panel-overview" && root.runtimeReady)
+        Qt.callLater(function() { if (root && root.opened) root.inspectService() })
       else if (completedOperation === "settings-apply")
-        Qt.callLater(function() { if (root.opened && root.runtimeReady) root.refreshDrafts() })
+        Qt.callLater(function() { if (root && root.opened && root.runtimeReady) root.refreshDrafts() })
       else if (completedOperation === "contribution-transition")
-        Qt.callLater(function() { if (root.opened && root.runtimeReady) root.refreshDrafts() })
+        Qt.callLater(function() { if (root && root.opened && root.runtimeReady) root.refreshDrafts() })
     }
   }
 
-  Component.onCompleted: Qt.callLater(function() { root.refresh() })
+  Component.onCompleted: Qt.callLater(function() { if (root) root.refresh() })
 
   PanelWindow {
     id: panelWindow
@@ -867,7 +967,7 @@ Item {
     implicitHeight: Math.min(content.implicitHeight, screen ? screen.height - 64 : content.implicitHeight)
     anchors { top: true; right: true }
     margins { top: 44; right: 20 }
-    color: Color.popups.background
+    color: ShellTheme.Color.popups.background
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "limitless-library"
     WlrLayershell.layer: WlrLayer.Top
@@ -882,7 +982,7 @@ Item {
       Rectangle {
         anchors.fill: parent
         color: "transparent"
-        border.color: Color.popups.border
+        border.color: ShellTheme.Color.popups.border
         border.width: 1
         radius: Style.cornerRadius
       }

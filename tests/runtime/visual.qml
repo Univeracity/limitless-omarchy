@@ -22,6 +22,15 @@ ShellRoot {
     property string activeSection: "library"
     property bool settingsModalOpen: false
     property bool settingsLoaded: true
+    property bool queryPolicyLoaded: true
+    property string queryExecutionMode: "local"
+    property string queryMethodTarget: "unspecified"
+    property var methodSteps: []
+    property var methodChecks: []
+    property var methodConstraints: []
+    property var methodLimitations: []
+    function setOmarchyTarget(enabled) { queryMethodTarget = enabled ? "omarchy" : "unspecified" }
+    property string queryReference: ""
     property string settingsDefaultDestination: "local"
     property string settingsContributionMode: "agent-mediated"
     property string settingsMaterialPolicy: "methods-only"
@@ -138,6 +147,9 @@ ShellRoot {
     function disconnectAgents() {}
     function refreshStats() {}
     function queryCatalog() {}
+    function checkLibrary() {}
+    function recordOutcome(_succeeded) {}
+    function setPublicSearch(enabled) { queryExecutionMode = enabled ? "service" : "local" }
     function activateService() {}
     function inspectService() {}
     function queryService() {}

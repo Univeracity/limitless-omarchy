@@ -1,13 +1,14 @@
 # Omarchy marketplace submission and verification
 
-The `0.2.1` alpha is published on GitHub. Its marketplace update is pending in
-[`omacom/omarchy-plugin-marketplace#10975`](https://github.com/omacom/omarchy-plugin-marketplace/issues/10975).
-The existing verified listing remains at `0.1.1` until the update is approved.
+The [0.2.1 verification](https://github.com/omacom/omarchy-plugin-marketplace/issues/10975)
+applies to commit `6e546900f12cef27ac4562ad37acb177464f4638`. Version 0.2.2
+needs its own exact-commit review. Keep **manual setup** visible in the listing.
+After enabling the plugin, the owner selects **Install local runtime**.
 This guide records the review boundary and the process for qualifying a newer
 commit; it does not claim a security certification.
 
 For review of the existing adapter wheel, see the
-[complete contents/source mapping](WHEEL-INVENTORY.md). It covers all 19 wheel
+[complete contents/source mapping](WHEEL-INVENTORY.md). It covers all 20 wheel
 members, including generated metadata outside the package prefix. This evidence
 is separate from an update request; it preserves the published wheel and current
 review target.
@@ -47,7 +48,7 @@ field.
 > manifest. The installer accepts only hash-approved binary dependencies, then
 > installs the local core and adapter wheels with no index, dependency
 > resolution, Git checkout, or package build. The core wheel is tied to public
-> Limitless Library commit `b9249e8de3e2cf558b70719dcd6e7a2ec44dd352`.
+> Limitless Library commit `329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e`.
 > Setup requires no elevated access, does not modify the system Python, and can
 > be skipped; the action is why the marketplace baseline reports the
 > `package-manager` review capability. Managed service
@@ -61,18 +62,16 @@ field.
 > local MCP entry for the agent selected under Omarchy's own Default Agent
 > setting. It uses the current agent client's verified MCP surface, verifies
 > the exact local command/arguments, and keeps a local ownership descriptor.
-> That one connection exposes standard general Limitless query, a concise
-> Omarchy-specific query, and compact method registration; it does not limit the
-> selected agent to Omarchy work.
+> That connection exposes general and Omarchy queries, method registration,
+> objective search and private outcome recording. Public search requires a
+> separate preference. Registration follows the owner's chosen destination.
 > It never overwrites an existing entry of that name; unavailable or unsupported
 > agents are reported locally without blocking the rest of setup.
 
 ## Exact baseline result
 
 CI pins marketplace scanner commit
-`ef66cc1aa925bf17491ba485a95b96a52daacf83`. The release preflight against
-that pin on 2026-10-09 and the marketplace update reports on 2026-10-10
-produced:
+`10b230a0ca54214e79ebe12b84a14814c51509dd`. The expected preflight result is
 
 ```text
 outcome: review-required
@@ -128,8 +127,9 @@ publication, local fallback, streamlined Library and Agents views, and in-panel
 sharing controls. Version 0.2.1 replaces both plugin-owned editors with
 plain TextEdit and bounded explicit paste, and renders labels as plain text.
 See [clipboard implementation and checks](CLIPBOARD-INPUT.md).
-The current update review belongs in
-[#10975](https://github.com/omacom/omarchy-plugin-marketplace/issues/10975).
+Version 0.2.2 adds [local-first objective search](OBJECTIVE-SEARCH.md).
+A remote fallback requires separate owner consent for the panel and connected
+agents. Private outcome records confer no publication authority.
 
 1. Freeze a clean release commit after CI, current Omarchy validation, a real
    Omarchy/Hyprland visual smoke, and a fresh current-marketplace baseline.

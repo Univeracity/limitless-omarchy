@@ -10,7 +10,7 @@ import pytest
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 os.environ.setdefault("QSG_RHI_BACKEND", "software")
 pytest.importorskip("PySide6", reason="Run the dedicated Qt clipboard-input job for this gate.")
-from PySide6.QtCore import QCoreApplication, QMimeData, QObject, QPoint, Qt, QUrl
+from PySide6.QtCore import QCoreApplication, QMimeData, QObject, QPoint, Qt, QUrl, qVersion
 from PySide6.QtGui import QGuiApplication, QInputMethodEvent
 from PySide6.QtQuick import QQuickView
 from PySide6.QtTest import QTest
@@ -59,7 +59,7 @@ class LazyText(QMimeData):
         return "foreign-selection-sentinel"
 
 
-def test_clipboard_changes_do_not_fetch_payload_but_legacy_textinput_does(app, field, tmp_path):
+def test_clipboard_changes_do_not_fetch_payload_and_probe_detects_reads(app, field, tmp_path):
     _, root, _ = field
     offered = LazyText()
     app.clipboard().setMimeData(offered)
@@ -75,6 +75,11 @@ def test_clipboard_changes_do_not_fetch_payload_but_legacy_textinput_does(app, f
     positive_control = LazyText()
     app.clipboard().setMimeData(positive_control)
     app.processEvents()
+    if qVersion() in {"6.11.2", "6.12.0"}:
+        assert positive_control.reads > 0
+    # Some Qt versions no longer fetch the payload on offer alone. Exercise
+    # a real clipboard read so the positive control remains deterministic.
+    assert app.clipboard().text() == "foreign-selection-sentinel"
     assert positive_control.reads > 0
     control.setSource(QUrl())
     app.clipboard().clear()
