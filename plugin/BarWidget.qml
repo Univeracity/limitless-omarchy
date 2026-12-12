@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as ShellTheme
 import qs.Ui
 
 // The visible UI entry point. The panel owns setup and use; this widget only
@@ -41,8 +42,8 @@ BarWidget {
           width: parent.blockSize
           height: parent.blockSize
           color: modelData.tone === 1.00
-            ? Color.accent
-            : Qt.lighter(Color.accent, modelData.tone)
+            ? ShellTheme.Color.accent
+            : Qt.lighter(ShellTheme.Color.accent, modelData.tone)
           antialiasing: false
         }
       }

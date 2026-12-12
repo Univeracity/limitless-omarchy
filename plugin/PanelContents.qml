@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as ShellTheme
 import qs.Ui
 
 // Shared panel body. The lifecycle is intentionally split into small
@@ -86,7 +87,7 @@ Item {
         Text {
           textFormat: Text.PlainText
           text: "    ██"
-          color: Qt.lighter(Color.accent, 1.30)
+          color: Qt.lighter(ShellTheme.Color.accent, 1.30)
           font.family: Style.font.family
           font.pixelSize: 6
           font.bold: true
@@ -95,7 +96,7 @@ Item {
         Text {
           textFormat: Text.PlainText
           text: "  ██"
-          color: Qt.lighter(Color.accent, 1.16)
+          color: Qt.lighter(ShellTheme.Color.accent, 1.16)
           font.family: Style.font.family
           font.pixelSize: 6
           font.bold: true
@@ -104,7 +105,7 @@ Item {
         Text {
           textFormat: Text.PlainText
           text: "██"
-          color: Color.accent
+          color: ShellTheme.Color.accent
           font.family: Style.font.family
           font.pixelSize: 6
           font.bold: true
@@ -113,7 +114,7 @@ Item {
         Text {
           textFormat: Text.PlainText
           text: "  ██"
-          color: Qt.lighter(Color.accent, 1.16)
+          color: Qt.lighter(ShellTheme.Color.accent, 1.16)
           font.family: Style.font.family
           font.pixelSize: 6
           font.bold: true
@@ -122,7 +123,7 @@ Item {
         Text {
           textFormat: Text.PlainText
           text: "    ██"
-          color: Qt.lighter(Color.accent, 1.30)
+          color: Qt.lighter(ShellTheme.Color.accent, 1.30)
           font.family: Style.font.family
           font.pixelSize: 6
           font.bold: true
@@ -174,10 +175,10 @@ Item {
     width: 216
     implicitHeight: 68
     color: highlighted
-      ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.10)
-      : Color.popups.background
+      ? Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.10)
+      : ShellTheme.Color.popups.background
     borderSpec: Border.flat(
-      highlighted ? Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.42) : Color.popups.border,
+      highlighted ? Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.42) : ShellTheme.Color.popups.border,
       1
     )
     radius: Style.cornerRadius
@@ -194,7 +195,7 @@ Item {
         textFormat: Text.PlainText
         id: statValue
         text: statTile.loading ? "◒" : statTile.value
-        color: statTile.highlighted ? Color.accent : Color.popups.text
+        color: statTile.highlighted ? ShellTheme.Color.accent : ShellTheme.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.title
         font.bold: true
@@ -214,7 +215,7 @@ Item {
         textFormat: Text.PlainText
         width: parent.width
         text: statTile.label.toUpperCase()
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.58
         elide: Text.ElideRight
         font.family: Style.font.family
@@ -241,7 +242,7 @@ Item {
       Text {
         textFormat: Text.PlainText
         text: inlineMetric.label
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.58
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
@@ -253,7 +254,7 @@ Item {
         width: 18
         horizontalAlignment: Text.AlignHCenter
         text: inlineMetric.loading ? "◒" : inlineMetric.value
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         font.family: Style.font.family
         font.pixelSize: Style.font.caption
         font.bold: true
@@ -305,7 +306,7 @@ Item {
         title: "Limitless Library"
         meta: root.heroMeta(root.panel ? root.panel.headline : "")
         detail: ""
-        foreground: Color.popups.text
+        foreground: ShellTheme.Color.popups.text
         fontFamily: Style.font.family
         iconComponent: brandIcon
       }
@@ -316,7 +317,7 @@ Item {
         title: "Limitless Library"
         meta: root.heroMeta("Agent connections")
         detail: ""
-        foreground: Color.popups.text
+        foreground: ShellTheme.Color.popups.text
         fontFamily: Style.font.family
         iconComponent: brandIcon
       }
@@ -327,7 +328,7 @@ Item {
         title: "Limitless Library"
         meta: root.heroMeta("Public discovery")
         detail: ""
-        foreground: Color.popups.text
+        foreground: ShellTheme.Color.popups.text
         fontFamily: Style.font.family
         iconComponent: brandIcon
       }
@@ -338,7 +339,7 @@ Item {
         title: "Limitless Library"
         meta: "Quietly keeping score"
         detail: ""
-        foreground: Color.popups.text
+        foreground: ShellTheme.Color.popups.text
         fontFamily: Style.font.family
         iconComponent: brandIcon
       }
@@ -349,7 +350,7 @@ Item {
         title: "Limitless Library"
         meta: "About the Library"
         detail: ""
-        foreground: Color.popups.text
+        foreground: ShellTheme.Color.popups.text
         fontFamily: Style.font.family
         iconComponent: brandIcon
       }
@@ -360,7 +361,7 @@ Item {
         width: parent.width
         wrapMode: Text.Wrap
         text: root.panel ? root.panel.detail : ""
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.76
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -372,7 +373,7 @@ Item {
         width: parent.width
         wrapMode: Text.Wrap
         text: "Connect the Omarchy default, then add other agents only if needed."
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.76
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -384,7 +385,7 @@ Item {
         width: parent.width
         wrapMode: Text.Wrap
         text: "Search public and shared work without giving up local control."
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.76
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -396,7 +397,7 @@ Item {
         width: parent.width
         wrapMode: Text.Wrap
         text: "See what Limitless has been doing in the background."
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.76
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -408,7 +409,7 @@ Item {
         width: parent.width
         wrapMode: Text.Wrap
         text: "Why reuse needs more than just search."
-        color: Color.popups.text
+        color: ShellTheme.Color.popups.text
         opacity: 0.76
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -420,7 +421,7 @@ Item {
         width: parent.width
         elide: Text.ElideRight
         text: root.panel ? root.panel.selectionReference : ""
-        color: Color.accent
+        color: ShellTheme.Color.accent
         opacity: 0.8
         font.family: Style.font.family
         font.pixelSize: Style.font.bodySmall
@@ -430,8 +431,8 @@ Item {
         visible: root.panel && root.panel.errorText !== ""
         width: parent.width
         implicitHeight: errorMessage.implicitHeight + 20
-        color: Qt.rgba(Color.urgent.r, Color.urgent.g, Color.urgent.b, 0.10)
-        borderSpec: Border.flat(Qt.rgba(Color.urgent.r, Color.urgent.g, Color.urgent.b, 0.35), 1)
+        color: Qt.rgba(ShellTheme.Color.urgent.r, ShellTheme.Color.urgent.g, ShellTheme.Color.urgent.b, 0.10)
+        borderSpec: Border.flat(Qt.rgba(ShellTheme.Color.urgent.r, ShellTheme.Color.urgent.g, ShellTheme.Color.urgent.b, 0.35), 1)
         radius: Style.cornerRadius
 
         Text {
@@ -443,7 +444,7 @@ Item {
           anchors.margins: 10
           wrapMode: Text.Wrap
           text: root.panel ? root.panel.errorText : ""
-          color: Color.urgent
+          color: ShellTheme.Color.urgent
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
         }
@@ -528,7 +529,7 @@ Item {
       Rectangle {
         width: parent.width
         height: 1
-        color: Color.popups.border
+        color: ShellTheme.Color.popups.border
         opacity: 0.65
       }
 
@@ -542,7 +543,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "SELECTED METHOD"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -562,7 +563,7 @@ Item {
             text: modelData.label + "\n" + modelData.items.map(function(item, index) {
               return String(index + 1) + ". " + String(item)
             }).join("\n")
-            color: Color.popups.text
+            color: ShellTheme.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
           }
@@ -600,7 +601,7 @@ Item {
           text: root.panel && root.panel.runtimeReady
             ? (root.panel.settingsModalOpen ? "METHOD SHARING" : "FIND A BETTER STARTING POINT")
             : "PRIVATE SETUP"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -619,7 +620,7 @@ Item {
             : root.panel && root.panel.runtimeUpdateRequired
               ? "Update the private runtime to match this plugin. Your settings and local methods are kept."
               : "Install a private, per-user runtime. Nothing is installed globally or shared."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.72
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -634,8 +635,8 @@ Item {
             width: parent.width - 80
             height: root.controlHeight
             radius: Style.cornerRadius
-            color: Color.popups.background
-            border.color: libraryObjectiveInput.activeFocus ? Color.accent : Color.popups.border
+            color: ShellTheme.Color.popups.background
+            border.color: libraryObjectiveInput.activeFocus ? ShellTheme.Color.accent : ShellTheme.Color.popups.border
             border.width: 1
 
             ClipboardTextField {
@@ -647,7 +648,7 @@ Item {
               clip: true
               enabled: !root.commandRunning
               text: root.panel ? root.panel.serviceObjective : ""
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
               placeholderText: "What are you about to make or change?"
@@ -760,7 +761,7 @@ Item {
           text: root.panel && root.panel.queryExecutionMode === "service"
             ? "You and connected agents can send concise objectives and target details when local work does not fit. Sharing is separate."
             : "Search stays on this device for you and connected agents. Sharing is separate."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.58
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
@@ -770,8 +771,8 @@ Item {
           visible: root.panel && root.panel.runtimeReady && !root.panel.settingsModalOpen
           width: parent.width
           implicitHeight: contributionInvite.implicitHeight + 24
-          color: Color.popups.background
-          borderSpec: Border.flat(Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.46), 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.46), 1)
           radius: Style.cornerRadius
 
           Column {
@@ -787,7 +788,7 @@ Item {
               textFormat: Text.PlainText
               width: parent.width
               text: "SAVE WHAT WORKED"
-              color: Color.accent
+              color: ShellTheme.Color.accent
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -799,7 +800,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: "After a checked result, save the steps and checks as a method. The next person can adapt it without receiving your source."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
             }
@@ -813,7 +814,7 @@ Item {
                   + String(root.panel.draftPending) + " current method"
                   + (root.panel.draftPending === 1 ? "" : "s") + " saved here."
                 : "Connect your Omarchy agent on the Agents tab to capture useful methods after work."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.66
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -853,7 +854,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: "A complete source-containing solution needs its own reviewed draft and explicit publication. Method sharing does not upload source."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.58
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -865,8 +866,8 @@ Item {
           visible: root.panel && root.panel.runtimeReady && root.panel.settingsModalOpen
           width: parent.width
           implicitHeight: librarySettingsContent.implicitHeight + 24
-          color: Color.popups.background
-          borderSpec: Border.flat(Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.46), 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.46), 1)
           radius: Style.cornerRadius
 
           Column {
@@ -882,7 +883,7 @@ Item {
               textFormat: Text.PlainText
               width: parent.width
               text: "WHERE NEW METHODS GO"
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -894,7 +895,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: "Methods stay on this device until you choose another destination. Public sharing requires the service policy; team and organization sharing wait for an account."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.68
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -930,7 +931,7 @@ Item {
               textFormat: Text.PlainText
               width: parent.width
               text: "WHEN TO SAVE METHODS"
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -970,7 +971,7 @@ Item {
                 : root.panel && root.panel.pendingContributionMode === "automatic"
                   ? "Your agent saves each reusable method it creates under the destination you chose."
                   : "Your agent saves a concise method when it is likely to help future work."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.68
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -980,7 +981,7 @@ Item {
               textFormat: Text.PlainText
               width: parent.width
               text: "SOURCE REVIEW PREFERENCE"
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -1017,7 +1018,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: "This records what you may review later. The agent tool registers methods only; complete source needs a separate exact draft and explicit publication."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.68
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -1031,7 +1032,7 @@ Item {
               text: root.panel && root.panel.pendingContributionMode === "automatic"
                 ? "Automatic + Public is a standing authorization: qualifying methods queue for public submission after registration. Saving binds that authorization to the verified publication policy; a policy change pauses submission for review."
                 : "Saving Public binds this destination to the verified publication policy. The selected contribution mode still controls who initiates registration."
-              color: Color.accent
+              color: ShellTheme.Color.accent
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
             }
@@ -1080,7 +1081,7 @@ Item {
               || root.panel.serviceArtifactEnableAvailable)
           width: parent.width
           text: "REVIEW AN EXACT COMPONENT"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1125,7 +1126,7 @@ Item {
             && root.panel.draftTotal > 0
           width: parent.width
           text: "REGISTERED METHODS"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1137,8 +1138,8 @@ Item {
             required property var modelData
             width: 440
             implicitHeight: registeredMethodContent.implicitHeight + 16
-            color: Color.popups.background
-            borderSpec: Border.flat(Color.popups.border, 1)
+            color: ShellTheme.Color.popups.background
+            borderSpec: Border.flat(ShellTheme.Color.popups.border, 1)
             radius: Style.cornerRadius
 
             Column {
@@ -1160,7 +1161,7 @@ Item {
                   anchors.verticalCenter: parent.verticalCenter
                   text: String(modelData.title || "Registered method")
                   elide: Text.ElideRight
-                  color: Color.popups.text
+                  color: ShellTheme.Color.popups.text
                   font.family: Style.font.family
                   font.pixelSize: Style.font.bodySmall
                   font.bold: true
@@ -1187,7 +1188,7 @@ Item {
                 text: root.methodStatusLabel(modelData.status) + "  ·  "
                   + root.methodDestinationLabel(modelData.destination) + "  ·  revision "
                   + String(modelData.revision || 1)
-                color: Color.popups.text
+                color: ShellTheme.Color.popups.text
                 opacity: 0.56
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
@@ -1198,7 +1199,7 @@ Item {
                 visible: root.panel && root.panel.draftManageRef === String(modelData.draftRef)
                 width: parent.width
                 text: "MOVE AVAILABILITY"
-                color: Color.popups.text
+                color: ShellTheme.Color.popups.text
                 opacity: 0.58
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
@@ -1241,7 +1242,7 @@ Item {
                 width: parent.width
                 wrapMode: Text.Wrap
                 text: "Public withdrawals preserve provenance. A withdrawn release must be revised before publication again."
-                color: Color.popups.text
+                color: ShellTheme.Color.popups.text
                 opacity: 0.52
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
@@ -1260,7 +1261,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "AGENT CONNECTION"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1269,7 +1270,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: root.panel ? root.panel.agentSummary : ""
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.75
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -1360,7 +1361,7 @@ Item {
           width: parent.width
           wrapMode: Text.WrapAnywhere
           text: root.panel ? "Connection report: " + root.panel.agentReportPath : ""
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.5
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
@@ -1382,7 +1383,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: "Your Omarchy default is the normal path. Add another agent only when you want Limitless available there too."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.58
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
@@ -1398,8 +1399,8 @@ Item {
         BorderSurface {
           width: parent.width
           implicitHeight: 70
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.popups.border, 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(ShellTheme.Color.popups.border, 1)
           radius: Style.cornerRadius
 
           Row {
@@ -1426,7 +1427,7 @@ Item {
                 width: parent.width
                 text: "Limitless Library"
                 horizontalAlignment: Text.AlignHCenter
-                color: Color.popups.text
+                color: ShellTheme.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
                 font.bold: true
@@ -1437,7 +1438,7 @@ Item {
                 width: parent.width
                 text: "a Univeracity project"
                 horizontalAlignment: Text.AlignHCenter
-                color: Color.popups.text
+                color: ShellTheme.Color.popups.text
                 opacity: 0.62
                 font.family: Style.font.family
                 font.pixelSize: Style.font.caption
@@ -1455,7 +1456,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "WELCOME TO THE LIMITLESS LIBRARY"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1464,7 +1465,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: "Limitless emerged after seeing agents rebuild good work across repositories, sessions, and teams. Safe reuse requires more than search: trusted checks must ensure prior work is allowed, compatible, unchanged, and actually adopted."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.76
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -1473,7 +1474,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "THE LONG VIEW"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1482,7 +1483,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: "As the Limitless Library grows, valuable work compounds across people, tools, and environments. Limitless keeps local control intact while opening a path to permissioned public and shared reuse. Omarchy is where this concept naturally fits: a system built to be owned and reshaped by its user and its community."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.76
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -1491,8 +1492,8 @@ Item {
         BorderSurface {
           width: parent.width
           implicitHeight: aboutQuip.implicitHeight + 24
-          color: Color.popups.background
-          borderSpec: Border.flat(Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.42), 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.42), 1)
           radius: Style.cornerRadius
 
           Text {
@@ -1505,7 +1506,7 @@ Item {
             anchors.rightMargin: 12
             text: "Omarchy: the revolution will be customized."
             horizontalAlignment: Text.AlignHCenter
-            color: Color.accent
+            color: ShellTheme.Color.accent
             wrapMode: Text.Wrap
             font.family: Style.font.family
             font.pixelSize: Style.font.body
@@ -1516,7 +1517,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "OFFICIAL LINKS"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1572,7 +1573,7 @@ Item {
           width: parent.width
           horizontalAlignment: Text.AlignHCenter
           text: "© 2026 Limitless Library · Apache-2.0"
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.54
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
@@ -1588,7 +1589,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "PLUGIN-OBSERVED ACTIVITY"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1643,8 +1644,8 @@ Item {
         BorderSurface {
           width: parent.width
           implicitHeight: activityBreakdown.implicitHeight + 20
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.popups.border, 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(ShellTheme.Color.popups.border, 1)
           radius: Style.cornerRadius
 
           Column {
@@ -1758,7 +1759,7 @@ Item {
               text: root.panel && root.panel.statsServiceConnected
                 ? "Limitless service connected"
                 : "Local-only mode"
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.64
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
@@ -1782,7 +1783,7 @@ Item {
               return "Fresh starts: justified, not improvised."
             return "The counters are stretching. Give them a query."
           }
-          color: Color.accent
+          color: ShellTheme.Color.accent
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
           font.bold: true
@@ -1803,7 +1804,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: "Only aggregate counters are stored locally—never objectives, prompts, paths, IDs, or result contents. Omarchy and opt-in general-provider activity remain separate in the totals above."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.58
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
@@ -1819,7 +1820,7 @@ Item {
         PanelSectionHeader {
           width: parent.width
           text: "LIMITLESS LIBRARY SERVICE"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1834,7 +1835,7 @@ Item {
               : root.panel && root.panel.serviceReady
                 ? "Anonymous service access is active. Accounts add persistent history, teams, organizations, and higher usage."
                 : "Connect for anonymous public discovery. No account, profile, or API key is required."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.75
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -1857,8 +1858,8 @@ Item {
           visible: root.panel && root.panel.serviceUsageExceeded
           width: parent.width
           implicitHeight: usageLimitContent.implicitHeight + 20
-          color: Color.popups.background
-          borderSpec: Border.flat(Qt.rgba(Color.accent.r, Color.accent.g, Color.accent.b, 0.38), 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(Qt.rgba(ShellTheme.Color.accent.r, ShellTheme.Color.accent.g, ShellTheme.Color.accent.b, 0.38), 1)
           radius: Style.cornerRadius
 
           Column {
@@ -1875,7 +1876,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: root.panel ? root.panel.serviceSummary : ""
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
               font.bold: true
@@ -1897,8 +1898,8 @@ Item {
           visible: root.panel && root.panel.serviceReady
           width: parent.width
           implicitHeight: serviceIdentityContent.implicitHeight + 20
-          color: Color.popups.background
-          borderSpec: Border.flat(Color.popups.border, 1)
+          color: ShellTheme.Color.popups.background
+          borderSpec: Border.flat(ShellTheme.Color.popups.border, 1)
           radius: Style.cornerRadius
 
           Column {
@@ -1914,7 +1915,7 @@ Item {
               textFormat: Text.PlainText
               width: parent.width
               text: "ANONYMOUS INSTALLATION"
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               font.family: Style.font.family
               font.pixelSize: Style.font.caption
               font.bold: true
@@ -1926,7 +1927,7 @@ Item {
               width: parent.width
               wrapMode: Text.Wrap
               text: "Public discovery is connected. History stays on this device unless an account is used to persist it with the service."
-              color: Color.popups.text
+              color: ShellTheme.Color.popups.text
               opacity: 0.68
               font.family: Style.font.family
               font.pixelSize: Style.font.bodySmall
@@ -1938,7 +1939,7 @@ Item {
           visible: root.panel && root.panel.serviceReady
           width: parent.width
           text: "SHARING"
-          foreground: Color.popups.text
+          foreground: ShellTheme.Color.popups.text
           fontFamily: Style.font.family
         }
 
@@ -1959,7 +1960,7 @@ Item {
               return "Qualifying methods are registered silently and queued for automatic public sharing under the saved policy authorization."
             return "New methods default to " + destination + " with " + mode + " contribution."
           }
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.72
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -2002,7 +2003,7 @@ Item {
               + String(root.panel.draftTotal) + " total revision"
               + (root.panel.draftTotal === 1 ? "" : "s")
             : ""
-          color: Color.accent
+          color: ShellTheme.Color.accent
           font.family: Style.font.family
           font.pixelSize: Style.font.caption
         }
@@ -2025,7 +2026,7 @@ Item {
           width: parent.width
           wrapMode: Text.Wrap
           text: "Connection verifies the release-pinned service identity, trust root, and policy, then creates a private on-device identity. No account, profile file, or API key is required. Queries send only the objective and minimal receiver context you approve."
-          color: Color.popups.text
+          color: ShellTheme.Color.popups.text
           opacity: 0.68
           font.family: Style.font.family
           font.pixelSize: Style.font.bodySmall
@@ -2036,8 +2037,8 @@ Item {
           width: parent.width
           height: root.controlHeight
           radius: Style.cornerRadius
-          color: Color.popups.background
-          border.color: omarchyReleaseInput.activeFocus ? Color.accent : Color.popups.border
+          color: ShellTheme.Color.popups.background
+          border.color: omarchyReleaseInput.activeFocus ? ShellTheme.Color.accent : ShellTheme.Color.popups.border
           border.width: 1
 
           ClipboardTextField {
@@ -2047,7 +2048,7 @@ Item {
             anchors.rightMargin: 10
             clip: true
             text: root.panel ? root.panel.omarchyRelease : ""
-            color: Color.popups.text
+            color: ShellTheme.Color.popups.text
             font.family: Style.font.family
             font.pixelSize: Style.font.bodySmall
             enabled: !root.commandRunning

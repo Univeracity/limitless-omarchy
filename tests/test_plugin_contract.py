@@ -59,7 +59,7 @@ def test_runtime_bundle_pins_a_public_limitless_library_revision() -> None:
     assert core["name"] == "limitless-library"
     assert core["source"] == {
         "repository": "https://github.com/Univeracity/limitlesslibrary",
-        "commit": "3c6c7d298720e0845af0ab3032c2813bebeddfd2",
+        "commit": "329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e",
     }
 
 
@@ -511,6 +511,12 @@ def test_runtime_smoke_harness_is_syntax_valid_and_non_mutating() -> None:
 def test_visual_harness_renders_the_production_scroll_surface() -> None:
     harness = (ROOT / "tests" / "runtime" / "visual.qml").read_text(encoding="utf-8")
 
+    for field in ("methodSteps", "methodChecks", "methodConstraints", "methodLimitations"):
+        assert f"property var {field}:" in harness
+    for name in ("Panel.qml", "PanelContents.qml", "BarWidget.qml"):
+        source = (ROOT / "plugin" / name).read_text(encoding="utf-8")
+        assert "import qs.Commons as ShellTheme" in source
+        assert "Color." not in source.replace("ShellTheme.Color.", "")
     assert "source: root.panelContentsPath" in harness
     assert '"/preview.png"' in harness
     assert '"/agents.png"' in harness

@@ -9,17 +9,17 @@
       "name": "limitless-library",
       "version": "0.1.0a2",
       "path": "runtime/wheels/limitless_library-0.1.0a2-py3-none-any.whl",
-      "sha256": "4c381fa88dbe4a367c6cd9e645fe2d748aa708f0aae8da3b5108c3fddb273790",
+      "sha256": "495bd1c90fc10756486a653c90754cfb79c17bc2738e755f00c01e494cef08d9",
       "source": {
         "repository": "https://github.com/Univeracity/limitlesslibrary",
-        "commit": "3c6c7d298720e0845af0ab3032c2813bebeddfd2"
+        "commit": "329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e"
       }
     },
     {
       "name": "limitless-omarchy",
       "version": "0.2.2",
       "path": "runtime/wheels/limitless_omarchy-0.2.2-py3-none-any.whl",
-      "sha256": "4543c3fb0c87603f976d72d90fe626a5a6e6491248a71c8012a30736202edc4f",
+      "sha256": "17b381ce663f432ad0646a64fd0579327ac0ab2829ed39fd23a4e17a88a2b5f5",
       "source": {
         "repository": "https://github.com/Univeracity/limitless-omarchy",
         "release": "0.2.2"

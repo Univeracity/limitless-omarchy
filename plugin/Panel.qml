@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as ShellTheme
 import qs.Ui
 import "." as Local
 
@@ -966,7 +967,7 @@ Item {
     implicitHeight: Math.min(content.implicitHeight, screen ? screen.height - 64 : content.implicitHeight)
     anchors { top: true; right: true }
     margins { top: 44; right: 20 }
-    color: Color.popups.background
+    color: ShellTheme.Color.popups.background
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.namespace: "limitless-library"
     WlrLayershell.layer: WlrLayer.Top
@@ -981,7 +982,7 @@ Item {
       Rectangle {
         anchors.fill: parent
         color: "transparent"
-        border.color: Color.popups.border
+        border.color: ShellTheme.Color.popups.border
         border.width: 1
         radius: Style.cornerRadius
       }

@@ -48,7 +48,7 @@ field.
 > manifest. The installer accepts only hash-approved binary dependencies, then
 > installs the local core and adapter wheels with no index, dependency
 > resolution, Git checkout, or package build. The core wheel is tied to public
-> Limitless Library commit `3c6c7d298720e0845af0ab3032c2813bebeddfd2`.
+> Limitless Library commit `329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e`.
 > Setup requires no elevated access, does not modify the system Python, and can
 > be skipped; the action is why the marketplace baseline reports the
 > `package-manager` review capability. Managed service

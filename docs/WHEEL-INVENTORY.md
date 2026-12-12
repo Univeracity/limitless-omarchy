@@ -1,7 +1,7 @@
 # Complete adapter wheel contents and source
 
 The bundled `0.2.2` adapter wheel has SHA-256
-`4543c3fb0c87603f976d72d90fe626a5a6e6491248a71c8012a30736202edc4f`.
+`17b381ce663f432ad0646a64fd0579327ac0ab2829ed39fd23a4e17a88a2b5f5`.
 Its complete inventory contains 20 files with 13 Python package files, two license
 files, and five generated distribution metadata files. The inventory covers
 every archive member, including files outside the Python package prefix.

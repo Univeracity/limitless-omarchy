@@ -27,7 +27,7 @@ runtime, and the native validator has been rerun against this revision. Update
 the pin only after checking the manifest, lifecycle, and validator behavior.
 
 The reviewed runtime bundle ties the public Limitless Library core wheel to
-commit 3c6c7d298720e0845af0ab3032c2813bebeddfd2 and an exact SHA-256 digest.
+commit 329f162b8c94cdc04e09d3d3b7ab9099a9aaab1e and an exact SHA-256 digest.
 Update it only after reproducible wheel builds and this adapter's full test,
 package, distribution, and bundle-verification checks pass.
 
