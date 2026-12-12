@@ -7,7 +7,7 @@ files, and five generated distribution metadata files. The inventory covers
 every archive member, including files outside the Python package prefix.
 
 The historical source is public at
-[`a95c02f75de8bb05992d71ce115a3eb213c2f3e0`](https://github.com/Univeracity/limitless-omarchy/tree/a95c02f75de8bb05992d71ce115a3eb213c2f3e0).
+[`a8050896b5870b77c5eceb7c132ad5e5ad1d54e1`](https://github.com/Univeracity/limitless-omarchy/tree/a8050896b5870b77c5eceb7c132ad5e5ad1d54e1).
 The [inventory recipe](releases/0.2.2-wheel-inventory.json) and
 [public workflow](../.github/workflows/wheel-inventory.yml) bind the exact
 released wheel to that source tree:
