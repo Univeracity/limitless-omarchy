@@ -9,7 +9,7 @@ recursive-include .github *.py *.yml
 recursive-include docs *.md
 recursive-include docs/releases *.json
 recursive-include catalog *.json *.md
-recursive-include assets *.png
+recursive-include assets *.png *.svg
 recursive-include plugin *.qml
 include scripts/limitless-omarchy-runtime
 recursive-include scripts smoke-omarchy-panel

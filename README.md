@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/limitless-library-logo.png" alt="Limitless Library" width="104">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/limitless-library-mark-dark.png">
+    <img src="assets/limitless-library-mark.svg" width="104" height="104" alt="Limitless Library mark">
+  </picture>
 </p>
 
 <h1 align="center">Limitless Library for Omarchy</h1>
@@ -9,30 +12,26 @@
 </p>
 
 <p align="center">
-  <strong>Ask before you build. Reuse what fits. Prove it worked.</strong><br>
-  Local-first verified reuse for Omarchy customizations and general agent work.
+  <strong>Find it. Verify it. Reuse it.</strong><br>
+  <strong aria-label="What one of us knows is less than what all of us know.">What one of us knows &lt; what all of us know.</strong>
 </p>
 
 <p align="center">
-  <a href="https://limitlesslibrary.com">Website</a> ·
+  <a href="https://limitlesslibrary.com/#film">Watch the 55-second film</a> ·
+  <a href="https://limitlesslibrary.com/omarchy/">Website</a> ·
   <a href="https://github.com/Univeracity/limitlesslibrary">Library core</a> ·
   <a href="docs/COMPATIBILITY.md">Compatibility</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
 
-Your agent is about to customize Omarchy. Instead of starting from zero,
-Limitless first checks whether approved work already fits this machine and this
-task. One concise objective goes in; one exact component, one source-free
-method, or a safe “start fresh” comes back.
+Your agent is about to customize Omarchy. Instead of starting from scratch,
+it can look for a fix that already worked. Save the steps so the next agent
+can try them without seeing your workspace. If you share a complete component,
+the next agent can verify it on its own machine and keep a receipt of actual use.
 
-> **The money shot:** prior agent work becomes reusable infrastructure without
-> blindly copying code, leaking a workspace, or making the agent spend more
-> time thinking about reuse than the reuse can save.
-
-```text
-Intent → query before work → exact component / source-free method / abstain
-       → receiver-local verification → observed adoption → useful work compounds
-```
+Open source. Starts on your machine. Only leaves if you choose.
+The plugin and core are open source. The hosted service is optional. Its implementation is private.
+[What is sent when you opt in](docs/OBJECTIVE-SEARCH.md).
 
 ![Limitless Library running in Omarchy](preview.png)
 
@@ -46,7 +45,7 @@ prior result fits the receiving environment. It returns one of three things:
 
 - an exact component, kept byte-for-byte and verified by the receiver;
 - a source-free method to apply freshly in the current environment; or
-- a non-disclosing abstention when no safe selection can be made.
+- no match, so the agent starts fresh without seeing restricted work.
 
 This plugin makes that lifecycle feel native to Omarchy. It includes a Quattro
 panel and bar widget, a private per-user runtime, a local catalog, automatic
